@@ -38,18 +38,20 @@ Boardview listens on `0.0.0.0:4173` by default. If an older `.env` sets `HOST=12
 From the project directory, start the service defined in [`compose.yaml`](compose.yaml):
 
 ```sh
-docker compose up -d --build
+docker compose up -d
 ```
+
+Compose uses `ranalubis/penpot-mobile:0.1.0` from Docker Hub instead of building locally. If the repository is private, run `docker login` on the deployment server first.
 
 For local testing, open [http://127.0.0.1:4173](http://127.0.0.1:4173). Compose reads `.env` automatically and publishes the port on all IPv4 interfaces by default. Set `PUBLISH_HOST=127.0.0.1` in `.env` to make it local-only, or `PORT=4180` to use a different port.
 
 After editing `.env`, run `docker compose up -d` again. To stop the service, run `docker compose down`.
 
-### With Docker (without Compose)
+### Build locally with Docker (without Compose)
 
 ```sh
-docker build -t boardview .
-docker run --rm --init --env-file .env -p 0.0.0.0:4173:4173 boardview
+docker build -t penpot-mobile:local .
+docker run --rm --init --env-file .env -p 0.0.0.0:4173:4173 penpot-mobile:local
 ```
 
 For local testing, open [http://127.0.0.1:4173](http://127.0.0.1:4173) on the Docker host. If the host port is in use, use `-p 0.0.0.0:4180:4173` instead and open port 4180. If you change `PORT` in `.env`, match the last number in the port mapping. The file isn’t copied into the image. After editing it, stop the container and rerun the command.

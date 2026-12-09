@@ -1,6 +1,6 @@
 services:
   boardview:
-    build: .
+    image: ranalubis/penpot-mobile:0.1.0
     init: true
     restart: unless-stopped
     environment:
