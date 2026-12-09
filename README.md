@@ -31,7 +31,7 @@ Boardview targets Penpot 2.16 and requires password sign-in and PNG export. It d
 
 From the project directory, run `cp .env.example .env` if you don’t already have a `.env` file. Set `PENPOT_ORIGIN` to your Penpot server’s base URL (for example, `https://penpot.example.com`), not a board URL. No database or Penpot credentials are needed in `.env`; users sign in through the app.
 
-The other defaults work for local use. Set `SESSION_COOKIE_SECURE=true` when serving over HTTPS. Only set `PENPOT_ASSET_ORIGIN` if Penpot redirects image downloads to a separate storage origin. See [`.env.example`](.env.example) for the full list.
+Boardview listens on `0.0.0.0:4173` by default. If an older `.env` sets `HOST=127.0.0.1`, change it to `HOST=0.0.0.0` to allow access from other machines when running without Compose. Only set `PENPOT_ASSET_ORIGIN` if Penpot redirects image downloads to a separate storage origin. See [`.env.example`](.env.example) for the full list.
 
 ### With Docker Compose
 
@@ -41,7 +41,7 @@ From the project directory, start the service defined in [`compose.yaml`](compos
 docker compose up -d --build
 ```
 
-Open [http://127.0.0.1:4173](http://127.0.0.1:4173). Compose reads `.env` automatically and publishes the port only on the Docker host. If port 4173 is already in use, set `PORT=4180` in `.env` and open [http://127.0.0.1:4180](http://127.0.0.1:4180) instead.
+For local testing, open [http://127.0.0.1:4173](http://127.0.0.1:4173). Compose reads `.env` automatically and publishes the port on all IPv4 interfaces by default. Set `PUBLISH_HOST=127.0.0.1` in `.env` to make it local-only, or `PORT=4180` to use a different port.
 
 After editing `.env`, run `docker compose up -d` again. To stop the service, run `docker compose down`.
 
@@ -49,10 +49,10 @@ After editing `.env`, run `docker compose up -d` again. To stop the service, run
 
 ```sh
 docker build -t boardview .
-docker run --rm --init --env-file .env -e HOST=0.0.0.0 -p 127.0.0.1:4173:4173 boardview
+docker run --rm --init --env-file .env -p 0.0.0.0:4173:4173 boardview
 ```
 
-Open [http://127.0.0.1:4173](http://127.0.0.1:4173) on the Docker host. The `HOST` override lets Boardview listen inside the container; the published port stays local to the host. If the host port is in use, use `-p 127.0.0.1:4180:4173` instead and open port 4180. If you change `PORT` in `.env`, match the last number in the port mapping. The file isn’t copied into the image. After editing it, stop the container and rerun the command.
+For local testing, open [http://127.0.0.1:4173](http://127.0.0.1:4173) on the Docker host. If the host port is in use, use `-p 0.0.0.0:4180:4173` instead and open port 4180. If you change `PORT` in `.env`, match the last number in the port mapping. The file isn’t copied into the image. After editing it, stop the container and rerun the command.
 
 ### Without Docker
 
@@ -68,7 +68,7 @@ Open [http://127.0.0.1:4173](http://127.0.0.1:4173).
 
 ### Access from another device
 
-Put Boardview behind an HTTPS reverse proxy, such as Tailscale Serve. Preserve the incoming `Host` header and enable `SESSION_COOKIE_SECURE` as described above.
+Use the server’s HTTPS hostname, not `0.0.0.0`, to open Boardview from another device. Put it behind an HTTPS reverse proxy, such as Tailscale Serve, and set `SESSION_COOKIE_SECURE=true` in `.env`. Preserve the incoming `Host` header and restrict direct access to port 4173 so users sign in over HTTPS.
 
 ## Try the demo without a Penpot account
 

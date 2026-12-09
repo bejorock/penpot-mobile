@@ -19,7 +19,7 @@ export function readConfig(env) {
   if (!env.PENPOT_ORIGIN?.trim()) throw new Error('Set PENPOT_ORIGIN to your Penpot server’s base URL (see .env.example).')
   const origin = readOrigin('PENPOT_ORIGIN', env.PENPOT_ORIGIN)
   const storageOrigin = env.PENPOT_ASSET_ORIGIN && readOrigin('PENPOT_ASSET_ORIGIN', env.PENPOT_ASSET_ORIGIN, { httpsOnly: true })
-  const host = env.HOST || '127.0.0.1'
+  const host = env.HOST || '0.0.0.0'
   const port = number('PORT', 4173, 1, 65535)
   const trustProxy = number('TRUST_PROXY_HOPS', 0, 0, 5)
   const secure = env.SESSION_COOKIE_SECURE === 'true' ||
