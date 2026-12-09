@@ -1,0 +1,14 @@
+services:
+  boardview:
+    build: .
+    init: true
+    restart: unless-stopped
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "${PORT:-4173}"
+      PENPOT_ORIGIN: "${PENPOT_ORIGIN:?Set PENPOT_ORIGIN in .env (see .env.example)}"
+      PENPOT_ASSET_ORIGIN: "${PENPOT_ASSET_ORIGIN:-}"
+      SESSION_COOKIE_SECURE: "${SESSION_COOKIE_SECURE:-false}"
+      TRUST_PROXY_HOPS: "${TRUST_PROXY_HOPS:-0}"
+    ports:
+      - "127.0.0.1:${PORT:-4173}:${PORT:-4173}"

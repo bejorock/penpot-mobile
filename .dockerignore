@@ -1,0 +1,9 @@
+.git
+.pi
+node_modules
+dist
+**/.env
+**/.env.*
+**/.npmrc
+**/.DS_Store
+npm-debug.log*
